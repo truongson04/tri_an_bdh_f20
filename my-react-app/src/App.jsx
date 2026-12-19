@@ -15,7 +15,7 @@ import anhThuy from "./assets/danh sách các tiên nữ/Nguyễn Phương Thùy
 import anhAnh from "./assets/danh sách các tiên nữ/Phạm Nguyệt Ánh.JPG";
 import anhPhuongMinh from "./assets/danh sách các tiên nữ/Trần Phương Minh.JPG";
 import anhBach from "./assets/danh sách các tiên nữ/Bách KHỈ.jpg";
-import anhQuynh from "./assets/danh sách các tiên nữ/Vũ Hoàng Như Quỳnh.JPG";
+import anhQuynh from "./assets/danh sách các tiên nữ/Vũ Hoàng Như Quỳnh.jpg";
 import anhGapMatLanDau from "./assets/gặp mặt lần đầu.jpg";
 import daoTaoDauTien from "./assets/Đào tạo.jpg";
 import anhBachKhiSunShine from "./assets/cuộc thi hanu tôi yêu 20/bách_khỉ.jpg";
