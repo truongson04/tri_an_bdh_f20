@@ -74,6 +74,8 @@ export default function DiaryPage({
                   src={image || DEFAULT_PAGE_IMAGE}
                   alt={imageCaption || title || "Ảnh kỷ niệm"}
                   className="diary-page__image img_shunShine_Bach"
+                  loading="lazy"
+                  decoding="async"
                 />
                 {imageCaption && (
                   <figcaption className="diary-page__caption">

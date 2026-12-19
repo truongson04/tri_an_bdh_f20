@@ -203,6 +203,12 @@ export default function DiaryBook({
             if (index === flippingIndex) {
               zIndex = totalSheets + 10;
             }
+            // Chỉ render nội dung/ảnh cho các tờ đang xem và lân cận để trang đầu tải nhanh
+            const shouldRenderContent =
+              Math.abs(index - currentSheet) <= 2 ||
+              index === 0 ||
+              index === totalSheets - 1 ||
+              index === flippingIndex;
 
             return (
               <div
@@ -219,7 +225,11 @@ export default function DiaryBook({
                   tabIndex={index === currentSheet ? 0 : -1}
                   aria-label="Lật sang trang sau"
                 >
-                  {sheet.front}
+                  {shouldRenderContent ? (
+                    sheet.front
+                  ) : (
+                    <div className="diary-page diary-page--right" />
+                  )}
                 </div>
 
                 <div
@@ -229,7 +239,11 @@ export default function DiaryBook({
                   tabIndex={index === currentSheet - 1 ? 0 : -1}
                   aria-label="Lật về trang trước"
                 >
-                  {sheet.back}
+                  {shouldRenderContent ? (
+                    sheet.back
+                  ) : (
+                    <div className="diary-page diary-page--left" />
+                  )}
                 </div>
               </div>
             );

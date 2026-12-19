@@ -94,6 +94,8 @@ export default function DiaryGalleryPage({
                   src={img.src}
                   alt={img.alt}
                   className="diary-gallery__img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 {img.caption && (
                   <figcaption className="diary-gallery__caption">

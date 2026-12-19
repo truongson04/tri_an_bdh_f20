@@ -38,6 +38,7 @@ export default function StickerNote({
           src={avatarSrc}
           alt={name || "Avatar thành viên"}
           className="sticker-note__avatar sticker-note__avatar--large"
+          decoding="async"
         />
         <div className="sticker-note__info">
           <p className="sticker-note__row">
@@ -89,6 +90,7 @@ export default function StickerNote({
         src={avatarSrc}
         alt={name || `Thành viên ${index + 1}`}
         className="sticker-note__avatar"
+        decoding="async"
       />
       <span className="sticker-note__short-name">
         {name ? name.split(" ").slice(-1)[0] : `#${index + 1}`}
