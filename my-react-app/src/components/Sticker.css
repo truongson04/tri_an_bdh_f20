@@ -1,0 +1,269 @@
+/* ===== Bảng tờ note sticker ===== */
+.sticker-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.sticker-board__row-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sticker-board__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  align-items: start;
+}
+
+.sticker-board__row--single {
+  display: flex;
+  justify-content: center;
+}
+
+.sticker-board__row--single .sticker-note--tab {
+  width: calc(20% + 14px);
+  min-width: 62px;
+  max-width: 78px;
+  transform: rotate(-0.8deg);
+}
+
+/* Hiệu ứng trải xuống mượt mà */
+.sticker-board__drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sticker-board__drawer--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sticker-board__drawer-inner {
+  overflow: hidden;
+  padding: 4px 2px 6px;
+}
+
+/* ===== Tờ sticker nhỏ (trạng thái đóng) ===== */
+.sticker-note {
+  position: relative;
+  font-family: "Mali", "Patrick Hand", sans-serif;
+  color: #243356;
+  border: 1px solid rgba(90, 70, 50, 0.14);
+  box-shadow: 1px 2px 5px rgba(55, 40, 25, 0.14);
+  box-sizing: border-box;
+}
+
+.sticker-note--tab {
+  width: 100%;
+  padding: 8px 3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border-radius: 2px 2px 6px 2px;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    outline 0.18s ease;
+}
+
+.sticker-note--tab:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.sticker-note--tab:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.sticker-note--tab:hover {
+  transform: translateY(-2px) rotate(0deg);
+  box-shadow: 2px 5px 10px rgba(55, 40, 25, 0.2);
+}
+
+.sticker-note--active {
+  transform: translateY(-2px) rotate(0deg) !important;
+  outline: 2px solid #c94c4c;
+  box-shadow: 2px 6px 12px rgba(155, 45, 45, 0.24);
+}
+
+/* Miếng băng dính nhỏ dán trên đầu sticker */
+.sticker-note__tape {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 44px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(180, 165, 145, 0.28);
+  pointer-events: none;
+}
+
+.sticker-note__tape--small {
+  top: -5px;
+  width: 24px;
+  height: 8px;
+}
+
+/* Ảnh avatar */
+.sticker-note__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.sticker-note__short-name {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #263559;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Tờ sticker trải xuống (trạng thái mở) ===== */
+.sticker-note--expanded {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 26px 10px 10px;
+  border-radius: 3px 3px 10px 3px;
+  box-shadow: 2px 5px 12px rgba(55, 40, 25, 0.18);
+  text-align: left;
+}
+
+.sticker-note__avatar--large {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+}
+
+.sticker-note__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sticker-note__row {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #243356;
+  overflow-wrap: anywhere;
+}
+
+.sticker-note__label {
+  color: #6b4e3d;
+  font-weight: 600;
+}
+
+.sticker-note__value {
+  color: #1a2a52;
+}
+
+.sticker-note__close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: #7c3b3b;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.sticker-note__close:hover {
+  color: #b91c1c;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .sticker-board__row {
+    gap: 5px;
+  }
+
+  .sticker-note__avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sticker-note__avatar--large {
+    width: 48px;
+    height: 48px;
+  }
+
+  .sticker-note__row {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sticker-board {
+    gap: 6px;
+  }
+
+  .sticker-board__row {
+    gap: 3px;
+  }
+
+  .sticker-board__row--single .sticker-note--tab {
+    width: 44px;
+    min-width: 0;
+  }
+
+  .sticker-note--tab {
+    padding: 6px 1px 3px;
+  }
+
+  .sticker-note__avatar {
+    width: 21px;
+    height: 21px;
+    border-radius: 4px;
+  }
+
+  .sticker-note__short-name {
+    font-size: 8px;
+  }
+
+  .sticker-note--expanded {
+    gap: 6px;
+    padding: 8px 18px 7px 6px;
+  }
+
+  .sticker-note__avatar--large {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sticker-note__row {
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+}
