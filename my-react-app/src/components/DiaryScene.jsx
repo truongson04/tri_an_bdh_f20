@@ -6,7 +6,11 @@ import defaultBg from "../assets/hop_doi.png";
  * - Hiển thị ảnh nền (mặc định là hop_doi.png hoặc truyền qua prop backgroundImage)
  * - Ban đầu quyển nhật ký nằm bẹp xuống mặt bàn, khi click vào sẽ nâng lên để đọc.
  */
-export default function DiaryScene({ backgroundImage, children }) {
+export default function DiaryScene({
+  backgroundImage,
+  notice = "Đã đến giờ họp Đội. Sau đây xin nhờ các Ban triển khai công việc tới bạn !",
+  children,
+}) {
   const [isRaised, setIsRaised] = useState(false);
   const bgSrc = backgroundImage || defaultBg;
 
@@ -23,6 +27,12 @@ export default function DiaryScene({ backgroundImage, children }) {
         className="diary-scene__bg-img"
       />
       <div className="diary-scene__backdrop" aria-hidden="true" />
+
+      {!isRaised && notice && (
+        <div className="diary-scene__notice" role="status">
+          {notice}
+        </div>
+      )}
 
       <div
         className="diary-scene__book-slot"

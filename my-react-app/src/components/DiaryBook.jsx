@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import DiaryPage from "./DiaryPage";
 import "./Diary.css";
 
-const SPIRAL_RINGS = Array.from({ length: 14 }, (_, i) => i);
-
 /**
  * Component quyển nhật ký 3D có hiệu ứng lật trang.
  * Nhận các <DiaryPage /> làm children, tự động ghép vào 2 mặt của từng tờ giấy
@@ -29,11 +27,6 @@ export default function DiaryBook({
       id: "cover-front",
       front: (
         <div className="diary-cover diary-cover--front">
-          <div className="diary-cover__spiral" aria-hidden="true">
-            {SPIRAL_RINGS.map((ring) => (
-              <span key={ring} className="diary-cover__spiral-ring" />
-            ))}
-          </div>
           <div className="diary-cover__stitch" aria-hidden="true" />
           <div className="diary-cover__elastic" aria-hidden="true" />
 
@@ -111,11 +104,6 @@ export default function DiaryBook({
       ),
       back: (
         <div className="diary-cover diary-cover--back">
-          <div className="diary-cover__spiral" aria-hidden="true">
-            {SPIRAL_RINGS.map((ring) => (
-              <span key={ring} className="diary-cover__spiral-ring" />
-            ))}
-          </div>
           <div className="diary-cover__stitch" aria-hidden="true" />
           <div className="diary-cover__elastic" aria-hidden="true" />
           <div className="diary-cover__back-emblem">
@@ -138,7 +126,7 @@ export default function DiaryBook({
     setCurrentSheet(targetSheet);
     flipTimerRef.current = setTimeout(() => {
       setFlippingIndex(null);
-    }, 850);
+    }, 660);
   };
 
   const handleNext = () => {
@@ -185,37 +173,32 @@ export default function DiaryBook({
     <section className="diary-stage" aria-label="Quyển nhật ký">
       <div className="diary-perspective">
         <div className={`diary-book ${bookPositionClass}`}>
-          {currentSheet > 0 && currentSheet < totalSheets && (
-            <div
-              className="diary-center-spiral"
-              style={{ zIndex: totalSheets + 20 }}
-              aria-hidden="true"
-            >
-              {SPIRAL_RINGS.map((ring) => (
-                <span key={ring} className="diary-center-spiral__ring" />
-              ))}
-            </div>
-          )}
-
           {sheets.map((sheet, index) => {
             const isFlipped = index < currentSheet;
+            const isFlipping = index === flippingIndex;
+            const distance = Math.abs(index - currentSheet);
+            const isVisible =
+              distance <= 2 ||
+              isFlipping ||
+              (currentSheet === 0 && index === 0) ||
+              (currentSheet === totalSheets && index === totalSheets - 1);
+            const isTopFace =
+              index === currentSheet || index === currentSheet - 1;
             let zIndex = isFlipped ? index + 1 : totalSheets - index;
-            if (index === flippingIndex) {
+            if (isFlipping) {
               zIndex = totalSheets + 10;
             }
             // Chỉ render nội dung/ảnh cho các tờ đang xem và lân cận để trang đầu tải nhanh
-            const shouldRenderContent =
-              Math.abs(index - currentSheet) <= 2 ||
-              index === 0 ||
-              index === totalSheets - 1 ||
-              index === flippingIndex;
+            const shouldRenderContent = distance <= 2 || isFlipping;
 
             return (
               <div
                 key={sheet.id}
                 className={`diary-sheet ${
                   isFlipped ? "diary-sheet--flipped" : ""
-                }`}
+                } ${isFlipping ? "diary-sheet--flipping" : ""} ${
+                  !isVisible ? "diary-sheet--buried" : ""
+                } ${isTopFace ? "diary-sheet--top" : ""}`}
                 style={{ zIndex }}
               >
                 <div

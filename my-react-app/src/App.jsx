@@ -194,7 +194,7 @@ export default function App() {
     <DiaryScene backgroundImage={anhHopDoi}>
       <DiaryBook title="Sổ tay họp Đội" logo={logoDoiMau}>
         <DiaryPage
-          date=" "
+          date="Thông tin quan trọng cần nhớ !!"
           title="Danh sách các tiên nữ xứ HANU"
           hideDefaultImage
         >
@@ -202,57 +202,90 @@ export default function App() {
         </DiaryPage>
 
         <DiaryPage
-          date="Thứ Ba, 17/09/2024"
+          date="Thông tin quan trọng"
           title="Gặp mặt Cộng Tác Viên"
           image={anhGapMatLanDau}
           imageCaption="First date"
-          content={`
-🌟 Đội máu HANU đã có một buổi gặp mặt các bạn Cộng Tác Viên mới tại “toà Grab” Hội Trường Lớn 🤩 `}
+          content={`⏰ Thời gian: 17h thứ 3 ngày 17/9/2024
+📌 Địa điểm: Hội trường lớn, Trường Đại học Hà Nội
+👚 Trang phục: trang phục hoạt động (áo đỏ, quần tối màu, sơ vin, đeo thẻ)
+`}
           quote="Nơi tình yêu bắt đầu."
         />
 
-        <DiaryPage
-          date="Thứ Tư, 02/10/2024"
-          weather="Mát mẻ"
-          mood="Vui vẻ"
+        <DiaryGalleryPage
+          date="Lịch đào tạo"
           title="Buổi Đào tạo đầu tiên"
-          image={daoTaoDauTien}
-          imageCaption="Cả nhóm sau buổi họp"
-          content={`"Chúng em cám ơn a Thủy rất nhiều vì những kiến thức bổ ích hôm nay aaaa, mong sẽ có cơ hội được gặp a nhiều hơn ạaa"--Bách KHỈ said`}
-          note="chưa bao giờ nghe tập trung đến v lun 😭"
+          images={[
+            "https://ik.imagekit.io/eexqxxtyr/dao_tao_dau_tien/492130206_1222160053252642_15128955965002681_n.jpg",
+            daoTaoDauTien,
+          ]}
+          imageCaption=""
+          content={`⏰ Thời gian: 17h chiều thứ 4 \n
+📍 Địa điểm: Trường Đại học Hà Nội (phòng 604 tòa C) \n
+📍 Trang phục: áo trắng (đối với CTV), áo Đội (TNV), quần tối màu, đeo thẻ, thắt lưng, sơ vin, giày hoặc dép quai hậu.
+`}
         />
 
         <DiaryPage
-          weather="Nắng đẹp"
-          mood="Bình yên"
-          title="YOU ARE MY SUNSHINE"
+          title="Phát động cuộc thi ảnh You Are My Sunshine ☀️"
           image={anhBachKhiSunShine}
           imageCaption="Tình bể bình !!"
-          content={`anh này đzai quá cho em xin in4 lấy động lực năm sau thi hanu`}
+          content={`Cách thức tính điểm:
+* 60% điểm bình chọn online:\n
+*  40% điểm còn lại do BTC quyết định.
+🌟 Thời gian bình chọn: từ ngày 6/10 - 21h00 ngày 8/10. 
+⚡ Lưu ý: Mỗi tài khoản Facebook chỉ được share tối đa 3 lần, nếu vi phạm sẽ bị trừ 10 điểm cho từng bài dự thi.`}
           note="Đúng là lụa đẹp vì người"
         />
+
         <DiaryGalleryPage
-          date="Thứ Tư, 16/10/2024"
-          images={[anhHANUToiYeu20, anhBanhSinhNhat, anhBanhSinhNhat2]}
-          title="HANU TÔI YÊU 20"
-          content="RỰC RỠ TUỔI 20 !!"
+          date="HANU TÔI YÊU 20"
+          images={[
+            anhHANUToiYeu20,
+            anhBanhSinhNhat,
+
+            "https://ik.imagekit.io/eexqxxtyr/Hanu_toi_yeu_20/492002695_1227520052716642_8874640010365537911_n.jpg",
+          ]}
+          content={`Thời gian : Thứ 4, 16/10/2024\n Địa điểm : Nhà trắng A1`}
           note="chúc mừng sinh nhật chó con"
         />
+
         <DiaryPage
-          date="Thứ Bảy, 14/12/2024"
+          date="BIGGAME GIỌT MÁU YÊU THƯƠNG 26🎄"
           image={anhBigGame2}
-          title="BIGGAME GIỌT MÁU YÊU THƯƠNG 26🎄"
-          content={`Huyền Hoàng, chị này trúng số độc đắc khi ăn cơm \n Huyền Hoàng mở blind box tôi trúng giải độc đắc`}
+          content={`⏰ Thời gian: 7h30 - 13h thứ 7, ngày 14/12/2024 \n
+📍Địa điểm:  Hanu\n
+🧣Trang phục: thoải mái, ấm áp, ai không mặc ấm đi về 
+`}
+          note="Huyền Hoàng chị này trúng số độc đắc khi ăn cơm ^^"
         />
         <DiaryGalleryPage
-          date="Chủ Nhật, 15/12/2024"
+          date="Set up Hội trường lớn"
           images={[anhSetUpHoiTruong, ThuyGoiCheck, goiCheck, goiCheck2]}
-          title="GMYT 26- Mùa Yêu Đầu"
-          content="Set up Hội trường"
+          content="Thời gian: Chủ nhật , 15/12/2024"
+          quote="Loading 99%"
         />
         <DiaryGalleryPage
-          date="Thứ 2, 16/12/2024"
-          title=" GMYT 26-Mùa Yêu Đầu"
+          date="🎄THÔNG BÁO CHÍNH HỘI GMYT 26🎄 "
+          content={`1. Thời gian có mặt
+- Buổi sáng: 6h00 - Ngày mai rồi đó nha
+- Buổi chiều: 12h30\n
+2. Trang phục: 
+- Trang phục hoạt động. Mặc sai không được vào khâu. 
+- CTV nhớ mặc thêm áo khoác trường ở ngoài (vì có màu đỏ nè) \n
+3. Yêu cầu 
+- Đến đúng giờ, không được bùng/quay xe
+- Phải ăn sáng trước khi đến
+- Nắm rõ vị trí của mình trong khâu
+- Buổi tối chúng mình tổng kết ở ngoài trời, nhớ mặc thật ấm nhé 
+- Không đem theo nhiều tiền mặt hoặc quá nhiều đồ cá nhân có giá trị vì mình sẽ cất đồ chung. \n
+
+ 
+`}
+        />
+        <DiaryGalleryPage
+          date={`Chính Hội GMYT 26 🎄`}
           images={[
             bachBi,
             bachNoel,
@@ -261,50 +294,80 @@ export default function App() {
             thuyHienMau,
             thuyVoiDuong,
           ]}
+          quote={`Mùa Yêu đầu ^^`}
         />
         <DiaryPage
-          date="Thứ 2, 16/12/2024"
-          title="GMYT 26-Mùa Yêu Đầu"
           image={gmyt26}
           content="The end of First Chapter"
-          note="Cho em 10 cái chương trình một năm đi hì hì"
+          quote={`Cuối cùng, GMYT 26 thật may mắn khi có các bạn đồng hành. Hãy cùng nhau tạo nên một mùa yêu tuyệt vời và đầy dấu ấn, lần đầu của các bạn và lần cuối của tôi. Mãi yêu Đội máu HANU - Xin cảm ơn. \n ---Trích nguyên tin nhắn chị Thảo Chi 🥹`}
         />
         <DiaryGalleryPage
-          date="Thứ tư, 18/12/2024"
-          title="Hội Nghị Hiệp Thương"
+          date="HỌP ĐỘI VÀ HIỆP THƯƠNG"
           images={[tapTheHiepThuong, voteGioTay, tnvHiepThuong]}
-          content="Cảm ơn các chị đã đồng hành với chúng em trong thời gian vừa qua 💝"
+          content={`- Thời gian: 16h50, thứ 4 (18/12/2024) \n
+- Địa điểm: Phòng 302E \n
+- Trang phục: Trang phục hoạt động. Mặc đầy đủ TPHĐ mới được bỏ phiếu nha ^^ 
+
+`}
+          quote="Lần cuối ta đi bên nhau. Hẹn gặp cả nhà yêu vào ngày đặc biệt hôm nay, không gặp không về. Yêu và tự hào về tập thể Đội máu Hanu.🎅❤
+
+"
         />
         <DiaryGalleryPage
-          date="Thứ tư, 25/12/2024"
-          images={[giangSinh, bachNoel, bachGiangSinh]}
-          title="Hehe Mery Christmas!!"
+          date="ĐÓN GIÁNG SINH CÙNG ĐỘI"
+          images={[
+            giangSinh,
+            "https://ik.imagekit.io/eexqxxtyr/giang_sinh/223163f6-b212-4298-8d4b-af423db6282e.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/giang_sinh/494030374_1230989329036381_7655727076033919027_n.jpg",
+          ]}
+          content={`❄️Thời gian: 17h15 ngày 25/12/2024 (thứ 4)\n
+❄️Địa điểm: Sảnh tầng 8 nhà C\n Mỗi bạn chuẩn bị một món quà nhỏ mang theo nhé !`}
         />
         <DiaryGalleryPage
-          date="04/01/2025"
-          title=" Tết Đoàn Viên 2025 và Lễ kết nạp TNV"
-          images={[tetDoanVien, traoTheTnv, anhPhamTdv, tongKetTdv]}
+          content={`⏰ Thời gian: 17h00, ngày 04/01/2025 \n
+🏡 Địa điểm: HTT2 Viện Huyết học - Truyền máu Trung ương \n
+👔 Trang phục: Quần vải tối màu, áo phông đỏ, đeo giày/ dép quai hậu, thắt lưng, sơ vin
+`}
+          date=" Ra quân Tết Đoàn Viên 2025 và Lễ kết nạp TNV"
+          images={[tetDoanVien, traoTheTnv]}
+          quote={"Đã được mặc áo đỏ "}
+        />
+        <DiaryGalleryPage
+          date={"  TẾT ĐOÀN VIÊN 2025"}
+          images={[anhPhamTdv, tongKetTdv]}
+          quote="TẾT NÀO VUI BẰNG TẾT ĐOÀN VIÊN =)))"
+          content={`⏰ Thời gian: ngày 11/1/2025 \n
+📍 Địa điểm: 188 Quan Nhân, nhà văn hoá phường Nhân Chính
+`}
         />
         <DiaryPage
           image={tatNien2024}
-          date="Thứ tư, 15/01/2025"
-          content="Khi năm cũ dần khép lại, đây là lúc chúng ta cùng nhau hướng về hành trình phía trước, với trái tim rực cháy nhiệt huyết hơn."
-          title="YEAR-END PARTY VỚI ĐỘI MÁU HANU"
-          note="polime quý phái yêu hanu nhìu nhìu ạ
-"
+          date="TẤT NIÊN "
+          content={`⏰ Thời gian: 16h50, thứ 4 ngày 15/1/2025 \n
+📍 Địa điểm: Hội trường lớn (Toà xanh lá)
+`}
+          quote={
+            "🫶🏻 Vậy là một năm cũ sắp trôi qua rồi (ÂL nhe) và thứ 4 này đã là buổi họp Đội cuối cùng trong năm rùii."
+          }
         />
         <DiaryPage
           image={hopDoiDauNam2025}
-          title="Họp đội đầu năm 2025"
+          date="Họp đội đầu năm 2025"
           content="Chúc cả Đội một năm mới tràn đầy nhiệt huyết, gắn kết bền chặt và thành công rực rỡ! ❤️🔥"
         />
         <DiaryGalleryPage
-          title="Lễ Xuân Hồng 2025"
+          date="🌸 LỄ HỘI XUÂN HỒNG 2025 
+"
           images={[
             tuyenTruyenXuanHong2025,
             trucXuanHong2025,
             tongKetXuanHong2025,
           ]}
+          content={`⏰ Thời gian & Địa điểm:\n
+📍 Từ 8/02 - 16/02/2025 tại  Viện Huyết học - Truyền máu TW (Phố Phạm Văn Bạch, Cầu Giấy, Hà Nội)\n
+📍 Từ 13/02 - 14/02/2025 tại Nhà văn hoá Đào Nguyên (Trâu Quỳ, Gia Lâm, Hà Nội);
+`}
+          quote="Top 12 Đội truyên viền xuất sắc"
         />
         <DiaryPage
           title="Tất cả quỳ xuống !!"
@@ -312,50 +375,77 @@ export default function App() {
           content="Mặt đất màu gì ?"
         />
         <DiaryPage
-          date="Thứ 5, 06/03/2025"
-          title="Xuân Hồng Trao Em 2025"
+          date="Xuân Hồng Trao Em 2025"
           image={xuanHongTraoEm2025}
           content="TNV của Đội Máu Hanu cùng Đội Máu Hoa Tuyết đã có một hành trình đặc biệt đến Nhà nuôi dưỡng trẻ em Hữu Nghị Đống Đa. "
         />
         <DiaryGalleryPage
-          date="Thứ 7, 08/03/2025"
-          title="Dã Ngoại Xa 2025"
+          date="DÃ NGOẠI XA - MỘC CHÂU"
           images={[bigGameDNX2025, dinhHuongHat, dinhHuong, khuDiTich, nhomZoo]}
-          content=""
+          content="- Thời gian: 8/3 - 9/3
+- Địa điểm: Mộc Châu, Sơn La
+"
+        />
+        <DiaryPage
+          date="Trao Thẻ Hội Viên"
+          image="https://ik.imagekit.io/eexqxxtyr/giang_sinh/download.jpg"
+          quote="Vừa đi DNX về, phi ngay lên Viện "
         />
         <DiaryGalleryPage
-          title="Gặp mặt CTV đợt 2 "
-          date="Thứ tư, 19/03/2025"
+          date="HỌP ĐỘI + GẶP MẶT CTV"
           images={[gapMatCTVDot2, anhBinhGapMatCTVDot2]}
-          content={`Chào mừng những mảnh ghép mới về nhà của chúng mình💝💝 \n Mảnh ghép cuối của BĐH F20 `}
+          content={`⭐️Địa điểm: 605C \n
+⭐️Thời gian: 16h50 chiều thứ Tư \n
+⭐️Trang phục: TPHĐ
+\n Chào mừng những mảnh ghép mới về nhà của chúng mình💝💝 \n  `}
+          note="Mảnh ghép cuối của BĐH F20"
         />
         <DiaryGalleryPage
-          title="Chuyên viên GMYT 27"
+          date="Chuyên viên GMYT 27"
           images={[cv1, cv2, cv3, cv4, cv5]}
+          note="Những đứa trẻ tập làm người lớn 👶🏻"
         />
         <DiaryPage
           title="BIG GAME GMYT 27"
           image={bigGameGMYT27}
-          content=" Từ những trò chơi đồng đội vui nhộn, những khoảnh khắc “bung xõa” hết mình, đến những phút giây lắng đọng bên nhau – tất cả tạo nên một đại gia đình nhà máu đầy yêu thương và nhiệt huyết."
+          content="⏱ Thời gian: 13h30 (có mặt, đến muộn thụt dầu 30 cái) 
+🎡 Địa điểm: CV Thống Nhất
+       
+"
         />
         <DiaryGalleryPage
-          title="Trước thềm GMYT 27"
+          date="SET UP GMYT 27"
           images={[trangTri, tnv, goiCheckGMYT27]}
+          content="
+   ⏰️ Thời gian: từ 8h00 set up đến lúc nào xong
+   🏡 Địa điểm: do mình chỉ mượn htl buổi chiều vs tối nên sáng mình sẽ chuẩn bị đồ trên tầng 8
+
+
+🌷 Cả nhà sắp xếp thời gian tới chúng tar setup hội trường cùng nhau, chuẩn bị cho chặng đường cuối cùng trước khi chính hội để có một chương trình thật bùng nổ nhaa
+"
         />
         <DiaryGalleryPage
-          date="Thứ 3, 22/04/2025"
-          title="Chính hội GMYT 27"
+          date="THÔNG BÁO CHÍNH HỘI GMYT 27"
+          content={`Vậy là chỉ còn chưa đầy 9 tiếng nữa thôi là chính hội Giọt Máu Yêu Thương 27 đã bắt đầu rùi nè. Các bạn đã chuẩn bị một tâm hồn như thế nào để sẵn sàng đắm mình vào "mùa yêu" này chưa nè. Ngày mai, hãy cháy hết mình cho chính hội và tận hưởng trọn vẹn quá trình trực khâu của mình nhó🥰
+Các bạn lưu ý một số thông tin sau nha:
+⏰️ Thời gian có mặt : 6h00, các bạn di chuyển cẩn thận nha
+🏖 Các bạn mang ít đồ đạc nhất có thể, hạn chế mang theo nhiều tiền mặt nhé. Mỗi bạn mang theo 1 chiếc ô cho Đội mượn để che nắng che mưa cho NHM nhé
+
+Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều niềm vui nhóo🥰🥰
+`}
+        />
+        <DiaryGalleryPage
           images={[
             nhomTruongGMYT27,
             tnvTrucGmyt27,
             anhPhamGMYT27,
             tapTheGMYT27,
           ]}
-          content="MỘT GIỌT MÁU NGÀN TRANG HOA - TRAO YÊU THƯƠNG NỞ MUÔN NHÀ 💜"
+          date="GMYT 27"
+          quote="Mỗi giọt màu ngàn trang hoa, trao yêu thương nở muôn nhà"
         />
         <DiaryGalleryPage
-          title="Lễ kiện toàn nhân sự "
-          date="Thứ 4, 14/05/2025"
+          date="Lễ kiện toàn nhân sự "
           images={[
             danhKienToan,
             h2KienToan,
@@ -363,10 +453,23 @@ export default function App() {
             thuKienToan,
             thuyKienToan,
           ]}
+          content="🕓 Thời gian: 16h50 – Họp Đội
+🧩 Phần kiện toàn nhân sự: Diễn ra ngay sau buổi họp
+📍 Địa điểm: Sảnh tầng 8 nhà C
+"
         />
         <DiaryGalleryPage
-          title="Trại Thủ Lĩnh Thanh Xuân"
+          date="Trại Thủ Lĩnh Thanh Xuân"
           images={[tongKetThuLinh, traiThuLinhThanhXuan, bachBuocGiay]}
+        />
+        <DiaryGalleryPage
+          date="Lễ tốt nghiệp Thủ Lĩnh Thanh Xuân "
+          content=" CHÚC MỪNG CÁC THỦ LĨNH THANH XUÂN KHÓA 25.01 ĐÃ TỐT NGHIỆP 💜"
+          images={[
+            "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503505275_1261627515972562_2864060831906186374_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503278867_1261627659305881_4097783605424695275_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503443640_1261627815972532_4343511518995566783_n.jpg",
+          ]}
         />
         <DiaryPage
           title="Thăm nuôi Malibu đợt 1"
@@ -421,6 +524,7 @@ export default function App() {
           date="04/09/2025"
           content=" KHI GIỌT HỒNG NỞ ĐOÁ SEN THẦM TRONG TIM 🪷"
         />
+        <DiaryGalleryPage />
       </DiaryBook>
     </DiaryScene>
   );

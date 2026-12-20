@@ -234,36 +234,36 @@
   }
 
   .sticker-board__row--single .sticker-note--tab {
-    width: 44px;
+    width: 48px;
     min-width: 0;
   }
 
   .sticker-note--tab {
-    padding: 6px 1px 3px;
+    padding: 5px 1px 3px;
   }
 
   .sticker-note__avatar {
-    width: 21px;
-    height: 21px;
+    width: 24px;
+    height: 24px;
     border-radius: 4px;
   }
 
   .sticker-note__short-name {
-    font-size: 8px;
+    font-size: 7.5px;
   }
 
   .sticker-note--expanded {
     gap: 6px;
-    padding: 8px 18px 7px 6px;
+    padding: 7px 16px 6px 6px;
   }
 
   .sticker-note__avatar--large {
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
   }
 
   .sticker-note__row {
-    font-size: 9.5px;
+    font-size: 8.5px;
     line-height: 1.25;
   }
 }

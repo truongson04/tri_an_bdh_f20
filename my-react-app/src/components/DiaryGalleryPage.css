@@ -126,32 +126,32 @@
   }
 
   .diary-gallery__img {
-    height: 78px;
+    height: 96px;
   }
 
   .diary-gallery--featured-three
     .diary-gallery__item:first-child
     .diary-gallery__img {
-    height: 96px;
+    height: 118px;
   }
 
   .diary-gallery--cols-3 .diary-gallery__img {
-    height: 60px;
+    height: 74px;
   }
 
   .diary-gallery__caption {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 560px) {
   .diary-gallery {
-    gap: 8px 5px;
-    margin: 6px 0 8px;
+    gap: 6px 4px;
+    margin: 5px 0 6px;
   }
 
   .diary-gallery__item {
-    padding: 3px 3px 5px;
+    padding: 3px 3px 4px;
   }
 
   .diary-gallery__tape {
@@ -161,17 +161,17 @@
   }
 
   .diary-gallery__img {
-    height: 54px;
+    height: 86px;
   }
 
   .diary-gallery--single .diary-gallery__img {
-    height: 92px;
+    height: 132px;
   }
 
   .diary-gallery--featured-three
     .diary-gallery__item:first-child
     .diary-gallery__img {
-    height: 68px;
+    height: 112px;
   }
 
   .diary-gallery--cols-3 {
@@ -179,7 +179,7 @@
   }
 
   .diary-gallery__caption {
-    font-size: 9px;
+    font-size: 8.5px;
     margin-top: 2px;
   }
 }
