@@ -113,8 +113,8 @@ export default function DiaryBook({
       front: (
         <div className="diary-inside-cover diary-inside-cover--back">
           <div className="diary-inside-cover__end-note">
-            <span>Hết quyển</span>
-            <p>Cảm ơn vì đã lưu giữ những kỷ niệm đẹp.</p>
+            <span> </span>
+            <p>Từ giờ thứ 4 chúng mình rảnh rồi....</p>
           </div>
         </div>
       ),

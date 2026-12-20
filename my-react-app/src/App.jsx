@@ -856,6 +856,7 @@ Nhà minhg cute quá đi
             "https://ik.imagekit.io/eexqxxtyr/KI%E1%BB%86N%20TO%C3%80N/image86.png",
             "https://ik.imagekit.io/eexqxxtyr/KI%E1%BB%86N%20TO%C3%80N/image37.png",
             "https://ik.imagekit.io/eexqxxtyr/KI%E1%BB%86N%20TO%C3%80N/image24.png",
+            "https://ik.imagekit.io/eexqxxtyr/KI%E1%BB%86N%20TO%C3%80N/image30.png?updatedAt=1797784305987",
           ]}
           quote="Hạ 1 cánh rồi"
         />
@@ -869,7 +870,7 @@ Nhà minhg cute quá đi
             "https://ik.imagekit.io/eexqxxtyr/mua_he_nhan_ai/715731120_1046485848048845_3212892666456534623_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/mua_he_nhan_ai/715949985_1046486514715445_2021528937133000437_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/mua_he_nhan_ai/711686234_1046486558048774_909462375783424563_n.jpg",
-            "https://ik.imagekit.io/eexqxxtyr/mua_he_nhan_ai/711686234_1046486558048774_909462375783424563_n.jpg",
+
             "https://ik.imagekit.io/eexqxxtyr/mua_he_nhan_ai/716799440_1046486564715440_581776665728469580_n.jpg",
           ]}
         />
@@ -879,25 +880,30 @@ Nhà minhg cute quá đi
             "https://ik.imagekit.io/eexqxxtyr/malibu/728951329_1060413963322700_3413109558752144772_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/malibu/727243899_1060413779989385_5826081125818603117_n.jpg",
           ]}
+          content="Sáng ngày 21/6, các anh chị BĐH và TNV đã có dịp ghé thăm và gặp lại những gương mặt thân quen. Đặc biệt hơn cả là khoảnh khắc các bạn chiến sĩ được gặp lại những người bạn trong màu áo đỏ quen thuộc của Đội máu HANU, mang theo những lời động viên và những món quà nhỏ đầy yêu thương. ❤️"
         />
         <DiaryPage
           date="Thăm nuôi MALIBU - lần 2"
           image="https://ik.imagekit.io/eexqxxtyr/malibu/787744530_1118398680857561_5299498459663231492_n.jpg"
+          content="Sáng thứ 6 đầy mưa, cả tuần trời vừa qua đều mưa rả rích, đường đi cũng chẳng mấy khi dễ dàng, vậy mà chiều 26/8, Đội mình vẫn lên Malibu để gặp mấy chiến sĩ nhỏ. 🌧️"
         />
+
         <DiaryPage
           date="ĐẶT BÀN KHAI GIẢNG "
           image="https://ik.imagekit.io/eexqxxtyr/2k8/%C4%91%E1%BA%B7t%20b%C3%A0n%20nh%E1%BA%ADp%20h%E1%BB%8Dc%202k8.jpg"
+          quote=" K26 ƠI, Ở CHỖ ĐẶT BÀN ĐỘI MÁU HANU CÓ GÌ THẾ?"
         />
         <DiaryPage
           date="GẶP MẶT CÁC HAMS "
           image="https://ik.imagekit.io/eexqxxtyr/2k8/g%E1%BA%B7p%20m%E1%BA%B7t%20ctv%202k8.jpg"
+          content="💌 Sau bao nhiêu ngày chờ đợi và điền đơn, Đội máu HANU đã có buổi gặp mặt đầu tiên cùng các bạn Hamster vô cùng đáng yêu, chúng mình đã cùng nhau chia sẻ và giới thiệu đôi chút, mang lại một trải nghiệm khó nhớ đầu tiên tại ngôi nhà chung Đội máu HANU."
         />
         <DiaryGalleryPage
           date="TRUNG THU "
           images={[
             "https://ik.imagekit.io/eexqxxtyr/821708682_1143354615028634_5118831531086124673_n.jpg",
           ]}
-          quote="Trung thu cùng 2k8"
+          quote="✨ Tối ngày 23/9, Hội trường lớn HANU bỗng trở nên náo nhiệt hơn thường ngày khi các thành viên Đội máu HANU cùng nhau đón một mùa Trung Thu thật đặc biệt"
         />
         <DiaryGalleryPage
           date="HANU TÔI YÊU 22"
