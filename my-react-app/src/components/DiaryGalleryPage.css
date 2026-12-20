@@ -147,31 +147,31 @@
 @media (max-width: 560px) {
   .diary-gallery {
     gap: 6px 4px;
-    margin: 5px 0 6px;
+    margin: 4px 0 6px;
   }
 
   .diary-gallery__item {
-    padding: 3px 3px 4px;
+    padding: 2px 2px 4px;
   }
 
   .diary-gallery__tape {
-    width: 24px;
-    height: 8px;
-    top: -4px;
+    width: 22px;
+    height: 7px;
+    top: -3px;
   }
 
   .diary-gallery__img {
-    height: 86px;
+    height: 72px;
   }
 
   .diary-gallery--single .diary-gallery__img {
-    height: 132px;
+    height: 112px;
   }
 
   .diary-gallery--featured-three
     .diary-gallery__item:first-child
     .diary-gallery__img {
-    height: 112px;
+    height: 94px;
   }
 
   .diary-gallery--cols-3 {
@@ -179,7 +179,7 @@
   }
 
   .diary-gallery__caption {
-    font-size: 8.5px;
+    font-size: 8px;
     margin-top: 2px;
   }
 }

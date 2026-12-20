@@ -470,33 +470,36 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503278867_1261627659305881_4097783605424695275_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503443640_1261627815972532_4343511518995566783_n.jpg",
           ]}
+          quote="Vinh danh hai bạn Anh Pham và Minh Phương á Khoa với top 10 Tốt nghiệp xuất sắc ✨"
         />
         <DiaryPage
           title="Thăm nuôi Malibu đợt 1"
           image={thamNuoiMalibu1}
-          date="21/06/2025"
           content="🌿 Gác lại những cơn nắng gắt tháng sáu, sáng ngày 21 đẹp trời, các chị BĐHMR và TNV đã cùng nhau đến thăm các chiến sĩ áo xanh tại khu quân sự Mai Lĩnh với nhiều món quà nho nhỏ để tiếp thêm sức mạnh, niềm vui và động lực cho các bạn"
         />
         <DiaryGalleryPage
-          title="Giọt Hồng Tri Ân 2025"
-          images={[giotHongTriA2025, giotHongTriAn2025TongKet]}
-          content="No Cap"
+          date="Chiến Dịch Máu Hè 2025"
+          images={[
+            giotHongTriA2025,
+            giotHongTriAn2025TongKet,
+            traiHoiQuan5xungPhong,
+          ]}
+          quote="🔥 MÙA HÈ RỰC RỠ KHÉP LẠI VỚI TRẠI HỘI QUÂN - NĂM XUNG PHONG 2025 🔥"
         />
+
         <DiaryPage
-          title="Trại Hội quân 5 Xung Phong"
-          image={traiHoiQuan5xungPhong}
-          content="🔥 MÙA HÈ RỰC RỠ KHÉP LẠI VỚI TRẠI HỘI QUÂN - NĂM XUNG PHONG 2025 🔥"
-        />
-        <DiaryPage
-          title="Thăm nuôi Malibu đợt 2"
-          date="09/08/2025"
+          date="Thăm nuôi Malibu đợt 2"
           image={thamMalibu2}
           content=" Một buổi sáng tháng 8 nắng nhẹ, Đội Máu HANU đã có chuyến đến thăm những chiến sĩ đang học tập tại khu quân sự Mai Lĩnh"
         />
-        <DiaryPage
+        <DiaryGalleryPage
           title="Tuyên truyền GMYT 28"
-          image={tuyenTruyenGMYT28}
-          content=" Ngày nắng nhẹ trải vàng trên từng tán lá, gió khẽ mang theo gió mùa thu và tiếng cười của những ngày đầu năm học mới. Trong sắc áo đỏ rực rỡ, những “người gieo hạt yêu thương” của Đội Máu HANU cũng bắt đầu những bước đi tuyên truyền đầu tiên để trao gửi thông điệp nhân ái."
+          images={[
+            tuyenTruyenGMYT28,
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/532487636_1326037462864900_7460840901057126986_n.jpg",
+          ]}
+          quote="Vắng vẻ quá :))"
+          content=" Ngày nắng nhẹ trải vàng trên từng tán lá"
         />
         <DiaryGalleryPage
           title="Tốt nghiệp Cán Bộ Tăng Cường"
@@ -507,22 +510,41 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
 ⭐️ Hoàng Thị Huyền - Tốt nghiệp loại Khá khoá Cán bộ tăng cường `}
         />
         <DiaryGalleryPage
-          title="Trước thềm GMYT 28"
-          date="25/08/2025"
+          date="Trước thềm GMYT 28"
           images={[anhHoaSen, bachVeCo, chuonChuon]}
           content="Loading 99%...."
         />
         <DiaryGalleryPage
-          title="GMYT 28"
-          date="26/08/2025"
+          date="GMYT 28"
           content="Đi cùng nhau cùng từ ngày mưa 🌧️"
-          images={[bonNhomTruong, daNuoc, tapTheGMYT28, tatNuoc]}
+          images={[
+            bonNhomTruong,
+            daNuoc,
+            tapTheGMYT28,
+            tatNuoc,
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_9864.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_9864.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_0034.jpg",
+          ]}
         />
         <DiaryPage
-          title="GMYT 28"
-          image={tapTheGMYT28Tanh}
-          date="04/09/2025"
-          content=" KHI GIỌT HỒNG NỞ ĐOÁ SEN THẦM TRONG TIM 🪷"
+          date="TRƯỚC THỀM Chính Hội GMYT 28"
+          image="https://ik.imagekit.io/eexqxxtyr/GMYT_28/546615971_1352241280244518_650262868676289166_n.jpg"
+          quote=" ⏰️ Thời gian có mặt : 6h00. (Cả nhà di chuyển cẩn thận đóa nghee
+💁‍♀️ Trang phục hoạt động nhéeee
+🏖 Các bạn mang ít đồ đạc nhất có thể, hạn chế mang theo nhiều tiền mặt nhé. Mỗi bạn mang theo 1 chiếc ô cho Đội mượn để che nắng cho NHM nha, Đội sẽ dán tên và trả lại nguyên vẹn cho mọi người nên cả nha yên tâm nha
+Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều niềm vui nghee🥰🥰
+
+"
+        />
+        <DiaryGalleryPage
+          date="GMYT 28"
+          images={[
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/SongsatB2T.JPG",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/547221642_1352240286911284_7860989408682603032_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/547221642_1352240286911284_7860989408682603032_n.jpg",
+          ]}
+          content="✨ Mỗi mùa Giọt Máu Yêu Thương đều là một hành trình của sẻ chia và hy vọng. Những giọt máu được trao đi hôm nay chính là món quà vô giá, tiếp thêm niềm tin và sự sống cho những bệnh nhân đang cần đến."
         />
         <DiaryGalleryPage />
       </DiaryBook>

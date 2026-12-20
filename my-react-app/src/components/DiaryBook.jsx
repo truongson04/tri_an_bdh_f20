@@ -3,9 +3,7 @@ import DiaryPage from "./DiaryPage";
 import "./Diary.css";
 
 /**
- * Component quyển nhật ký 3D có hiệu ứng lật trang.
- * Nhận các <DiaryPage /> làm children, tự động ghép vào 2 mặt của từng tờ giấy
- * và bọc ngoài bằng bìa trước / bìa sau màu hồng.
+ * Component quyển nhật ký 3D có hiệu ứng lật trang (hiển thị 2 trang song song).
  */
 export default function DiaryBook({
   title = "Sổ tay họp Đội",
@@ -22,7 +20,7 @@ export default function DiaryBook({
   const sheets = useMemo(() => {
     const list = [];
 
-    // Tờ 0: Mặt trước là Bìa hồng, mặt sau là Mặt trong bìa trước
+    // Tờ 0: Mặt trước là Bìa, mặt sau là Mặt trong bìa trước
     list.push({
       id: "cover-front",
       front: (
@@ -91,7 +89,7 @@ export default function DiaryBook({
       });
     }
 
-    // Tờ cuối: Mặt trước là trang lót cuối, mặt sau là Bìa sau màu hồng
+    // Tờ cuối: Mặt trước là trang lót cuối, mặt sau là Bìa sau
     list.push({
       id: "cover-back",
       front: (
