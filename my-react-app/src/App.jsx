@@ -649,7 +649,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/GMYT_29/99_%20loading%20GMYT29.jpg",
           ]}
         />
-        <DiaryPage
+        <DiaryGalleryPage
           date="Trước thềm GMYT 29"
           content="⏰️ Thời gian có mặt : 6h00. 
           (Bạn nào nhà xa thì nhắn xin nhóm trưởng nhé, ai tới muộn thì mình sẽ nhận hình thưởng đó nhưng nhớ di chuyển cẩn thận nha)
@@ -715,10 +715,10 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/Hoi_Mau_Adward/632788826_122207341832050041_6614708705032196599_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/Hoi_Mau_Adward/632103374_122207341820050041_2927402766343604385_n.jpg",
           ]}
-          quote="“Hôm nay duyên thắm xe tơ
-Câu thơ trầu mặn ước mơ chung nhà
-Áo dài cô dâu thướt tha
-Chú rể khôi ngô, hai nhà chung vui"
+          quote={`Hôm nay duyên thắm xe tơ \n
+Câu thơ trầu mặn ước mơ chung nhà \n
+Áo dài cô dâu thướt tha \n
+Chú rể khôi ngô, hai nhà chung vui`}
         />
         <DiaryPage
           date="Giai thưởng 24/01"

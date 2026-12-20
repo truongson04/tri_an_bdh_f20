@@ -13,6 +13,18 @@ export default function DiaryBook({
   const [currentSheet, setCurrentSheet] = useState(0);
   const [flippingIndex, setFlippingIndex] = useState(null);
   const flipTimerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 560px)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 560px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const pages = useMemo(() => React.Children.toArray(children), [children]);
 
@@ -95,8 +107,8 @@ export default function DiaryBook({
       front: (
         <div className="diary-inside-cover diary-inside-cover--back">
           <div className="diary-inside-cover__end-note">
-            <span>Hết quyển</span>
-            <p>Cảm ơn vì đã lưu giữ những kỷ niệm đẹp.</p>
+            <span>Hết rồi nhỉ ? </span>
+            <p>Cảm ơn vì đã tham gia họp Đội thường xuyên...</p>
           </div>
         </div>
       ),
@@ -122,9 +134,12 @@ export default function DiaryBook({
     }
     setFlippingIndex(movingSheetIdx);
     setCurrentSheet(targetSheet);
-    flipTimerRef.current = setTimeout(() => {
-      setFlippingIndex(null);
-    }, 660);
+    flipTimerRef.current = setTimeout(
+      () => {
+        setFlippingIndex(null);
+      },
+      isMobile ? 490 : 610,
+    );
   };
 
   const handleNext = () => {
@@ -175,8 +190,9 @@ export default function DiaryBook({
             const isFlipped = index < currentSheet;
             const isFlipping = index === flippingIndex;
             const distance = Math.abs(index - currentSheet);
+            const buffer = isMobile ? 1 : 2;
             const isVisible =
-              distance <= 2 ||
+              distance <= buffer ||
               isFlipping ||
               (currentSheet === 0 && index === 0) ||
               (currentSheet === totalSheets && index === totalSheets - 1);
@@ -186,8 +202,8 @@ export default function DiaryBook({
             if (isFlipping) {
               zIndex = totalSheets + 10;
             }
-            // Chỉ render nội dung/ảnh cho các tờ đang xem và lân cận để trang đầu tải nhanh
-            const shouldRenderContent = distance <= 2 || isFlipping;
+            // Chỉ render nội dung/ảnh cho các tờ đang xem và lân cận để tối ưu GPU iPhone
+            const shouldRenderContent = distance <= buffer || isFlipping;
 
             return (
               <div
