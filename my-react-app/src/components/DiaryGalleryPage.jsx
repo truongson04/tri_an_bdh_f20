@@ -1,3 +1,4 @@
+import LazyDiaryImage from "./LazyDiaryImage";
 import "./DiaryGalleryPage.css";
 
 const DEFAULT_PLACEHOLDER =
@@ -90,12 +91,10 @@ export default function DiaryGalleryPage({
             {normalizedImages.map((img, index) => (
               <figure key={index} className="diary-gallery__item">
                 <span className="diary-gallery__tape" aria-hidden="true" />
-                <img
+                <LazyDiaryImage
                   src={img.src}
                   alt={img.alt}
                   className="diary-gallery__img"
-                  loading="lazy"
-                  decoding="async"
                 />
                 {img.caption && (
                   <figcaption className="diary-gallery__caption">

@@ -1,0 +1,67 @@
+/* ===== Khung ảnh có trạng thái chờ load ===== */
+.lazy-diary-img {
+  position: relative;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #f5efe6;
+}
+
+.lazy-diary-img__el {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.lazy-diary-img__el--loaded {
+  opacity: 1;
+}
+
+.lazy-diary-img__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: "Mali", "Patrick Hand", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #7a5c58;
+  background: rgba(248, 242, 234, 0.96);
+  animation: lazy-img-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lazy-diary-img__loading--error {
+  animation: none;
+  color: #a63d40;
+}
+
+@keyframes lazy-img-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .lazy-diary-img__loading {
+    font-size: 10.5px;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lazy-diary-img__loading {
+    font-size: 9px;
+    padding: 3px 4px;
+    line-height: 1.25;
+  }
+}

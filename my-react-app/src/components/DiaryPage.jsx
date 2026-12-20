@@ -1,3 +1,5 @@
+import LazyDiaryImage from "./LazyDiaryImage";
+
 const DEFAULT_PAGE_IMAGE =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -70,12 +72,10 @@ export default function DiaryPage({
             {(image || !hideDefaultImage) && (
               <figure className="diary-page__polaroid">
                 <span className="diary-page__tape" aria-hidden="true" />
-                <img
+                <LazyDiaryImage
                   src={image || DEFAULT_PAGE_IMAGE}
                   alt={imageCaption || title || "Ảnh kỷ niệm"}
                   className="diary-page__image img_shunShine_Bach"
-                  loading="lazy"
-                  decoding="async"
                 />
                 {imageCaption && (
                   <figcaption className="diary-page__caption">
