@@ -53,8 +53,6 @@ body {
   position: relative;
   z-index: 1;
   transition: transform 0.65s cubic-bezier(0.25, 0.1, 0.25, 1);
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
 }
 
 /* Quyển sổ nằm bẹp xuống trên nền ảnh */
@@ -79,10 +77,9 @@ body {
   pointer-events: none;
 }
 
-/* Quyển sổ được nhấc lên để đọc */
+/* Quyển sổ được nhấc lên: transform: none để iOS Safari nhận cuộn cảm ứng bình thường */
 .diary-scene--raised .diary-scene__book-slot {
-  transform: perspective(1400px) rotateX(0deg) rotateZ(0deg) scale(1)
-    translate3d(0, 0, 0);
+  transform: none;
 }
 
 .diary-scene__notice {
@@ -164,8 +161,6 @@ body {
 }
 
 .diary-perspective {
-  perspective: 2200px;
-  -webkit-perspective: 2200px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -173,7 +168,7 @@ body {
   padding: 12px 0 24px;
 }
 
-/* ===== Quyển sổ 3D ===== */
+/* ===== Quyển sổ 3D (đặt perspective trực tiếp, không bọc preserve-3d dư thừa) ===== */
 .diary-book {
   --page-w: clamp(270px, 40vw, 390px);
   --page-h: clamp(390px, 66vh, 540px);
@@ -181,24 +176,24 @@ body {
   position: relative;
   width: calc(var(--page-w) * 2);
   height: var(--page-h);
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+  perspective: 2200px;
+  -webkit-perspective: 2200px;
   transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .diary-book--closed-front {
-  transform: translate3d(-25%, 0, 0);
+  transform: translateX(-25%);
 }
 
 .diary-book--open {
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 .diary-book--closed-back {
-  transform: translate3d(25%, 0, 0);
+  transform: translateX(25%);
 }
 
-/* ===== Tờ giấy (2 mặt trước / sau) ===== */
+/* ===== Tờ giấy (2D phẳng khi nghỉ để iOS scroll 100%, 3D chỉ khi đang lật) ===== */
 .diary-sheet {
   position: absolute;
   top: 0;
@@ -207,13 +202,77 @@ body {
   height: 100%;
   transform-origin: left center;
   -webkit-transform-origin: left center;
+}
+
+/* Tờ đứng yên bên phải: 2D phẳng hoàn toàn */
+.diary-sheet--settled-right {
+  right: 0;
+  left: auto;
+  transform: none;
+  transition: none;
+}
+
+.diary-sheet--settled-right .diary-sheet__face--front {
+  display: block;
+  transform: none;
+}
+
+.diary-sheet--settled-right .diary-sheet__face--back {
+  display: none;
+}
+
+/* Tờ đứng yên bên trái: 2D phẳng hoàn toàn (không bị lật 180deg gây mất scroll trên iOS) */
+.diary-sheet--settled-left {
+  left: 0;
+  right: auto;
+  transform: none;
+  transition: none;
+}
+
+.diary-sheet--settled-left .diary-sheet__face--front {
+  display: none;
+}
+
+.diary-sheet--settled-left .diary-sheet__face--back {
+  display: block;
+  transform: none;
+}
+
+/* Chỉ kích hoạt 3D cho đúng tờ đang lật */
+.diary-sheet--3d {
+  right: 0;
+  left: auto;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.diary-sheet--3d .diary-sheet__face--front {
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0.5px);
+  -webkit-transform: translateZ(0.5px);
+}
+
+.diary-sheet--3d .diary-sheet__face--back {
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(0.5px);
+  -webkit-transform: rotateY(180deg) translateZ(0.5px);
+}
+
+.diary-sheet--prep {
+  transition: none;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
 }
 
 .diary-sheet--flipping {
   will-change: transform;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .diary-sheet--buried {
@@ -222,22 +281,17 @@ body {
 }
 
 .diary-sheet--flipped {
-  transform: rotateY(-180deg) translateZ(0);
-  -webkit-transform: rotateY(-180deg) translateZ(0);
+  transform: rotateY(-180deg);
+  -webkit-transform: rotateY(-180deg);
 }
 
 .diary-sheet__face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  /* Tách nhẹ 0.5px theo trục Z để iPhone Safari không bị nháy/z-fighting ở góc 90 độ */
-  transform: translateZ(0.5px);
-  -webkit-transform: translateZ(0.5px);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
+  touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
   border-radius: 3px 12px 12px 3px;
   overflow: hidden;
@@ -252,14 +306,7 @@ body {
 }
 
 .diary-sheet__face--back {
-  transform: rotateY(180deg) translateZ(0.5px);
-  -webkit-transform: rotateY(180deg) translateZ(0.5px);
   border-radius: 12px 3px 3px 12px;
-}
-
-/* Tắt scroll tạm thời khi tờ đang lật để tránh GPU iOS re-paint */
-.diary-sheet--flipping .diary-page__body {
-  overflow: hidden;
 }
 
 /* ===== Bìa sổ tay ghi chú màu đỏ nhạt ===== */
@@ -572,6 +619,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   padding-right: 6px;
@@ -883,18 +931,18 @@ body {
   }
 
   .diary-perspective {
-    perspective: 1200px;
-    -webkit-perspective: 1200px;
     padding: 6px 0 12px;
   }
 
   .diary-book {
     --page-w: 48.5vw;
     --page-h: min(60vh, 295px);
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
     transition: transform 0.48s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
-  .diary-sheet {
+  .diary-sheet--flipping {
     transition: transform 0.48s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 

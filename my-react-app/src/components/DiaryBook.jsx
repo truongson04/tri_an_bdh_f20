@@ -4,6 +4,10 @@ import "./Diary.css";
 
 /**
  * Component quyển nhật ký 3D có hiệu ứng lật trang (hiển thị 2 trang song song).
+ * Tối ưu cho iOS Safari:
+ * - Chỉ kích hoạt preserve-3d và transform 3D trên đúng tờ giấy đang lật.
+ * - Khi dừng lật, cả trang trái và trang phải đều nằm ở mặt phẳng 2D (transform: none)
+ *   và không bao giờ tắt overflow-y: auto, giúp cuộn cảm ứng trên iPhone hoạt động mượt.
  */
 export default function DiaryBook({
   title = "Sổ tay họp Đội",
@@ -12,7 +16,9 @@ export default function DiaryBook({
 }) {
   const [currentSheet, setCurrentSheet] = useState(0);
   const [flippingIndex, setFlippingIndex] = useState(null);
+  const [prepFlip, setPrepFlip] = useState(null);
   const flipTimerRef = useRef(null);
+  const rafRef = useRef(null);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined"
       ? window.matchMedia("(max-width: 560px)").matches
@@ -107,8 +113,8 @@ export default function DiaryBook({
       front: (
         <div className="diary-inside-cover diary-inside-cover--back">
           <div className="diary-inside-cover__end-note">
-            <span>Hết rồi nhỉ ? </span>
-            <p>Cảm ơn vì đã tham gia họp Đội thường xuyên...</p>
+            <span>Hết quyển</span>
+            <p>Cảm ơn vì đã lưu giữ những kỷ niệm đẹp.</p>
           </div>
         </div>
       ),
@@ -128,12 +134,18 @@ export default function DiaryBook({
 
   const totalSheets = sheets.length;
 
-  const triggerFlip = (targetSheet, movingSheetIdx) => {
+  const clearPendingFlip = () => {
     if (flipTimerRef.current) {
       clearTimeout(flipTimerRef.current);
+      flipTimerRef.current = null;
     }
-    setFlippingIndex(movingSheetIdx);
-    setCurrentSheet(targetSheet);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  const scheduleFlipEnd = () => {
     flipTimerRef.current = setTimeout(
       () => {
         setFlippingIndex(null);
@@ -142,22 +154,38 @@ export default function DiaryBook({
     );
   };
 
+  const start3DFlip = (movingIdx, targetSheet, startAtFlipped) => {
+    clearPendingFlip();
+    // Bước 1: dựng sẵn 2 mặt 3D ở góc khởi đầu (0deg hoặc -180deg) trước 1 frame
+    setFlippingIndex(null);
+    setPrepFlip({ index: movingIdx, startAtFlipped });
+    // Bước 2: ở frame kế tiếp mới chạy transition 3D để Safari GPU không bỏ khung hình
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = requestAnimationFrame(() => {
+        setPrepFlip(null);
+        setFlippingIndex(movingIdx);
+        setCurrentSheet(targetSheet);
+        scheduleFlipEnd();
+      });
+    });
+  };
+
   const handleNext = () => {
-    if (currentSheet < totalSheets) {
-      triggerFlip(currentSheet + 1, currentSheet);
-    }
+    if (currentSheet >= totalSheets) return;
+    start3DFlip(currentSheet, currentSheet + 1, false);
   };
 
   const handlePrev = () => {
-    if (currentSheet > 0) {
-      triggerFlip(currentSheet - 1, currentSheet - 1);
-    }
+    if (currentSheet <= 0) return;
+    start3DFlip(currentSheet - 1, currentSheet - 1, true);
   };
 
   const handleReset = () => {
-    if (currentSheet !== 0) {
-      triggerFlip(0, currentSheet - 1);
-    }
+    if (currentSheet === 0) return;
+    clearPendingFlip();
+    setPrepFlip(null);
+    setFlippingIndex(null);
+    setCurrentSheet(0);
   };
 
   useEffect(() => {
@@ -171,7 +199,7 @@ export default function DiaryBook({
 
   useEffect(() => {
     return () => {
-      if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+      clearPendingFlip();
     };
   }, []);
 
@@ -189,28 +217,42 @@ export default function DiaryBook({
           {sheets.map((sheet, index) => {
             const isFlipped = index < currentSheet;
             const isFlipping = index === flippingIndex;
+            const isPrep = prepFlip && prepFlip.index === index;
+            const isIn3D = isFlipping || Boolean(isPrep);
             const distance = Math.abs(index - currentSheet);
             const buffer = isMobile ? 1 : 2;
             const isVisible =
               distance <= buffer ||
-              isFlipping ||
+              isIn3D ||
               (currentSheet === 0 && index === 0) ||
               (currentSheet === totalSheets && index === totalSheets - 1);
             const isTopFace =
               index === currentSheet || index === currentSheet - 1;
+
             let zIndex = isFlipped ? index + 1 : totalSheets - index;
-            if (isFlipping) {
+            if (isIn3D) {
               zIndex = totalSheets + 10;
             }
-            // Chỉ render nội dung/ảnh cho các tờ đang xem và lân cận để tối ưu GPU iPhone
-            const shouldRenderContent = distance <= buffer || isFlipping;
+
+            const shouldRenderContent = distance <= buffer || isIn3D;
+
+            // Khi nghỉ (không lật): cả 2 trang nằm phẳng 2D (transform: none) để iOS cuộn mượt
+            const stateClass = isPrep
+              ? `diary-sheet--3d diary-sheet--prep ${
+                  prepFlip.startAtFlipped ? "diary-sheet--flipped" : ""
+                }`
+              : isFlipping
+                ? `diary-sheet--3d diary-sheet--flipping ${
+                    isFlipped ? "diary-sheet--flipped" : ""
+                  }`
+                : isFlipped
+                  ? "diary-sheet--settled-left"
+                  : "diary-sheet--settled-right";
 
             return (
               <div
                 key={sheet.id}
-                className={`diary-sheet ${
-                  isFlipped ? "diary-sheet--flipped" : ""
-                } ${isFlipping ? "diary-sheet--flipping" : ""} ${
+                className={`diary-sheet ${stateClass} ${
                   !isVisible ? "diary-sheet--buried" : ""
                 } ${isTopFace ? "diary-sheet--top" : ""}`}
                 style={{ zIndex }}
