@@ -426,8 +426,7 @@ export default function App() {
         />
         <DiaryGalleryPage
           date="THÔNG BÁO CHÍNH HỘI GMYT 27"
-          content={`Vậy là chỉ còn chưa đầy 9 tiếng nữa thôi là chính hội Giọt Máu Yêu Thương 27 đã bắt đầu rùi nè. Các bạn đã chuẩn bị một tâm hồn như thế nào để sẵn sàng đắm mình vào "mùa yêu" này chưa nè. Ngày mai, hãy cháy hết mình cho chính hội và tận hưởng trọn vẹn quá trình trực khâu của mình nhó🥰
-Các bạn lưu ý một số thông tin sau nha:
+          content={`
 ⏰️ Thời gian có mặt : 6h00, các bạn di chuyển cẩn thận nha
 🏖 Các bạn mang ít đồ đạc nhất có thể, hạn chế mang theo nhiều tiền mặt nhé. Mỗi bạn mang theo 1 chiếc ô cho Đội mượn để che nắng che mưa cho NHM nhé
 
@@ -470,7 +469,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503278867_1261627659305881_4097783605424695275_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503443640_1261627815972532_4343511518995566783_n.jpg",
           ]}
-          quote="Vinh danh hai bạn Anh Pham và Minh Phương á Khoa với top 10 Tốt nghiệp xuất sắc ✨"
+          quote="Vinh danh hai bạn Ánh Pham và Minh Phương đã tốt nghiệp xuất sắc ✨"
         />
         <DiaryPage
           title="Thăm nuôi Malibu đợt 1"
@@ -523,7 +522,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             tapTheGMYT28,
             tatNuoc,
             "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_9864.jpg",
-            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_9864.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_9943.jpg?updatedAt=1797757773419",
             "https://ik.imagekit.io/eexqxxtyr/GMYT_28/IMG_0034.jpg",
           ]}
         />
@@ -544,6 +543,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/GMYT_28/547221642_1352240286911284_7860989408682603032_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/GMYT_28/546622936_1352241353577844_7390394080015464283_n.jpg?updatedAt=1797758704716",
           ]}
+          quote="GIỌT HỒNG NỞ ĐOÁ SEN THẦM TRONG TIM"
         />
 
         <DiaryPage
@@ -731,9 +731,7 @@ Chú rể khôi ngô, hai nhà chung vui`}
 Từ 19/01/2026 – 04/02/2026
 📍 Địa điểm:
 Khu vực giữa tòa D1 – D2, Trường Đại học Hà Nội
-• STK: 0352387962
-• Ngân hàng: MB Bank
-• Người thụ hưởng: DƯƠNG THỊ NGỌC ÁNH"
+"
           image="https://ik.imagekit.io/eexqxxtyr/xuan_hong_trao_em/626796789_1485593260242652_3265629550876284344_n.jpg"
         />
         <DiaryPage
@@ -972,6 +970,7 @@ Dù mai sau có thương đau ta vẫn sẽ chúc cầu cho nhau"
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image58.png",
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image73.png",
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image67.png",
+            "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/936939949_2712831502511217_921959364053481719_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image4.png",
           ]}
           quote="Nhiệm ký rực rỡ rồi 😊"
