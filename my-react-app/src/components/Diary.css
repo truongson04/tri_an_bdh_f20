@@ -326,6 +326,7 @@ body {
 .diary-cover--back {
   padding: 36px 36px 34px;
   justify-content: center;
+  gap: 20px;
 }
 
 /* Đường chỉ may viền bìa sổ */
@@ -698,7 +699,12 @@ body {
   object-fit: cover;
   border-radius: 2px;
 }
-.img_shunShine_Bach {
+.full_img {
+  display: inline-block;
+  width: 80%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 2px;
 }
 .diary-page__caption {
   margin-top: 4px;

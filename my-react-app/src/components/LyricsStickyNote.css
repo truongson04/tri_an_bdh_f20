@@ -1,0 +1,265 @@
+/* ===== Tờ giấy dán ghi chú trên bìa cuối ===== */
+.lyrics-note-tab {
+  position: relative;
+  z-index: 2;
+  width: min(82%, 230px);
+  padding: 18px 14px 14px;
+  border: 1px solid rgba(175, 145, 70, 0.35);
+  border-radius: 3px 3px 12px 3px;
+  background: linear-gradient(165deg, #fff8b8 0%, #ffef94 100%);
+  color: #4b3810;
+  font-family: "Mali", "Patrick Hand", sans-serif;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  box-shadow: 0 6px 14px rgba(70, 18, 22, 0.28);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.lyrics-note-tab:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 9px 18px rgba(70, 18, 22, 0.34);
+}
+
+.lyrics-note-tab__tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.5deg);
+  width: 58px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(190, 175, 145, 0.32);
+  pointer-events: none;
+}
+
+.lyrics-note-tab__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #5c3214;
+}
+
+.lyrics-note-tab__hint {
+  font-family: "Nunito", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9a5b1e;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Tờ ghi chú mở rộng toàn bộ lời bài hát ===== */
+.lyrics-note-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  box-sizing: border-box;
+  background: rgba(24, 14, 14, 0.56);
+  animation: lyrics-modal-fade 0.2s ease-out both;
+}
+
+.lyrics-note-sheet {
+  position: relative;
+  width: min(92vw, 480px);
+  max-height: min(84vh, 660px);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 16px;
+  box-sizing: border-box;
+  border-radius: 6px 6px 18px 6px;
+  border: 1px solid rgba(180, 148, 70, 0.4);
+  background: #fff9c8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(195, 165, 95, 0.24) 27px,
+    rgba(195, 165, 95, 0.24) 28px
+  );
+  background-position: 0 58px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  font-family: "Mali", "Patrick Hand", sans-serif;
+  color: #3f2f12;
+  animation: lyrics-sheet-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lyrics-note-sheet__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.2deg);
+  width: 96px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(190, 175, 145, 0.35);
+  pointer-events: none;
+}
+
+.lyrics-note-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed rgba(175, 125, 45, 0.45);
+  flex-shrink: 0;
+}
+
+.lyrics-note-sheet__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #8f2828;
+}
+
+.lyrics-note-sheet__close {
+  border: none;
+  background: rgba(255, 255, 255, 0.65);
+  color: #7c2428;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lyrics-note-sheet__close:hover {
+  background: #ffffff;
+}
+
+.lyrics-note-sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 12px 6px 8px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(175, 130, 55, 0.48) transparent;
+}
+
+.lyrics-note-sheet__body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.lyrics-note-sheet__body::-webkit-scrollbar-thumb {
+  background-color: rgba(175, 130, 55, 0.45);
+  border-radius: 999px;
+}
+
+.lyrics-note-sheet__stanza {
+  margin: 0 0 14px;
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 28px;
+  color: #2c3556;
+  text-align: left;
+}
+
+.lyrics-note-sheet__stanza:last-child {
+  margin-bottom: 4px;
+}
+
+.lyrics-note-sheet__footer {
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lyrics-note-sheet__done-btn {
+  padding: 8px 22px;
+  border: 1px solid rgba(180, 95, 75, 0.45);
+  border-radius: 999px;
+  background: #fffdf5;
+  color: #8f2828;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lyrics-note-sheet__done-btn:hover {
+  background: #ffffff;
+}
+
+@keyframes lyrics-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lyrics-sheet-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .lyrics-note-tab {
+    width: 88%;
+    padding: 12px 8px 9px;
+    gap: 4px;
+  }
+
+  .lyrics-note-tab__tape {
+    width: 38px;
+    height: 11px;
+    top: -6px;
+  }
+
+  .lyrics-note-tab__title {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .lyrics-note-tab__hint {
+    font-size: 9px;
+    padding: 1px 7px;
+  }
+
+  .lyrics-note-sheet {
+    padding: 18px 14px 14px;
+  }
+
+  .lyrics-note-sheet__title {
+    font-size: 17px;
+  }
+
+  .lyrics-note-sheet__stanza {
+    font-size: 14px;
+    line-height: 26px;
+  }
+}

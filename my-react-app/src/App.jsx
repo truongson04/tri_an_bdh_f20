@@ -469,7 +469,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503278867_1261627659305881_4097783605424695275_n.jpg",
             "https://ik.imagekit.io/eexqxxtyr/giang_sinh/Th%E1%BB%A7%20L%C4%A9nh%20Thanh%20Xu%C3%A2n/503443640_1261627815972532_4343511518995566783_n.jpg",
           ]}
-          quote="Vinh danh hai bạn Ánh Pham và Minh Phương đã tốt nghiệp xuất sắc ✨"
+          quote="Vinh danh hai bạn Ánh Phạm và Phương Minh  đã tốt nghiệp xuất sắc ✨"
         />
         <DiaryPage
           title="Thăm nuôi Malibu đợt 1"
@@ -689,6 +689,7 @@ Chúc cho các bạn sẽ có 1 ngày chạy chương trình thật nhiều ni�
         />
         <DiaryGalleryPage
           date="KẾT QUẢ HIỆP THƯƠNG"
+          columns={1}
           images={[
             "https://ik.imagekit.io/eexqxxtyr/Hiep_thuong_20/Hi%E1%BB%87p%20th%C6%B0%C6%A1ng%20%C4%90%E1%BB%99i%20Tr%C6%B0%E1%BB%9Fng.jpg",
             "https://ik.imagekit.io/eexqxxtyr/Hiep_thuong_20/Hi%E1%BB%87p%20th%C6%B0%C6%A1ng%20B%C4%90T.jpg",
@@ -957,13 +958,16 @@ Nhà minhg cute quá đi
 Xuân thời có nhau mới rạng ngời nụ cười khắc trên bờ môi
 Dù mai sau có thương đau ta vẫn sẽ chúc cầu cho nhau"
         />
+
         <DiaryPage
           date="VINH DANH HV 100 BUỔI TRỰC"
           image="https://ik.imagekit.io/eexqxxtyr/image6.png"
           quote="Bao giờ thì hiến máu thành công đây ..."
         />
+
         <DiaryGalleryPage
           date="TIN HIỆP THƯƠNG"
+          columns={2}
           images={[
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image21.png",
             "https://ik.imagekit.io/eexqxxtyr/GMYT%2031/hiepthuong/image57.png",
@@ -975,10 +979,27 @@ Dù mai sau có thương đau ta vẫn sẽ chúc cầu cho nhau"
           ]}
           quote="Nhiệm ký rực rỡ rồi 😊"
         />
+        <DiaryGalleryPage
+          columns={2}
+          title="Những thứ vô tình nhìn thấy...."
+          images={[
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/Screenshot%202026-12-21%20110609.png",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/627321754_122207185124050041_1486131170445519950_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/627756824_122207161328050041_1968423875778888889_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/743830856_1027172046391049_199378716643062321_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/Screenshot%202026-12-21%20111216.png",
+
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/473002599_122168491706050041_2538753158541051575_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/486169833_658814213226836_3157175741984758789_n.jpg",
+            "https://ik.imagekit.io/eexqxxtyr/%E1%BA%A3nh%20d%C3%ACm_%20v%C3%B4%20t%C3%ACnh/491191013_1995766990830086_4828061073374257456_n.jpg",
+          ]}
+          isFull={true}
+        />
         <DiaryPage
-          date="Bonus nhân dịp Giáng sinh"
+          date="Bonus nhân dịp Giáng Sinh 🎄"
           image="https://ik.imagekit.io/eexqxxtyr/2k8/e5d12b68-2ec9-46d2-9936-3f005239b9dd.gif"
         />
+        <DiaryGalleryPage title="Vậy là từ giờ được rảnh mỗi chiều thứ 4 rồi... 😊" />
       </DiaryBook>
     </DiaryScene>
   );

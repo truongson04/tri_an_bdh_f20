@@ -32,6 +32,7 @@ export default function DiaryGalleryPage({
   note,
   side = "right",
   children,
+  isFull,
 }) {
   const paragraphs = Array.isArray(content)
     ? content
@@ -94,7 +95,7 @@ export default function DiaryGalleryPage({
                 <LazyDiaryImage
                   src={img.src}
                   alt={img.alt}
-                  className="diary-gallery__img"
+                  className={`${isFull ? "full_img" : "diary-gallery__img"}`}
                 />
                 {img.caption && (
                   <figcaption className="diary-gallery__caption">

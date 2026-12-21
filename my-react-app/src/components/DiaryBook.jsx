@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import DiaryPage from "./DiaryPage";
+import LyricsStickyNote from "./LyricsStickyNote";
 import "./Diary.css";
 
 /**
@@ -113,8 +114,9 @@ export default function DiaryBook({
       front: (
         <div className="diary-inside-cover diary-inside-cover--back">
           <div className="diary-inside-cover__end-note">
-            <span> </span>
-            <p>Từ giờ thứ 4 chúng mình rảnh rồi....</p>
+            {/* <span> </span>
+            <p>Từ giờ thứ 4 chúng mình rảnh rồi....</p> */}
+            <LyricsStickyNote />
           </div>
         </div>
       ),
@@ -122,9 +124,8 @@ export default function DiaryBook({
         <div className="diary-cover diary-cover--back">
           <div className="diary-cover__stitch" aria-hidden="true" />
           <div className="diary-cover__elastic" aria-hidden="true" />
-          <div className="diary-cover__back-emblem">
-            <small>{title}</small>
-          </div>
+
+          <div className="diary-cover__back-emblem"></div>
         </div>
       ),
     });
