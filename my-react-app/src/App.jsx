@@ -370,6 +370,7 @@ export default function App() {
           quote="Top 12 Đội truyên viền xuất sắc"
         />
         <DiaryPage
+          date="Vinh danh top 10 thi Hội Viên và Á khoa thi Hội Viên"
           title="Tất cả quỳ xuống !!"
           image={top10HoiVien}
           content="Mặt đất màu gì ?"
@@ -389,7 +390,7 @@ export default function App() {
         <DiaryPage
           date="Trao Thẻ Hội Viên"
           image="https://ik.imagekit.io/eexqxxtyr/giang_sinh/download.jpg"
-          quote="Vừa đi DNX về, phi ngay lên Viện "
+          content="Vừa đi DNX về, phi ngay lên Viện "
         />
         <DiaryGalleryPage
           date="HỌP ĐỘI + GẶP MẶT CTV"
@@ -421,7 +422,6 @@ export default function App() {
    🏡 Địa điểm: do mình chỉ mượn htl buổi chiều vs tối nên sáng mình sẽ chuẩn bị đồ trên tầng 8
 
 
-🌷 Cả nhà sắp xếp thời gian tới chúng tar setup hội trường cùng nhau, chuẩn bị cho chặng đường cuối cùng trước khi chính hội để có một chương trình thật bùng nổ nhaa
 "
         />
         <DiaryGalleryPage
@@ -954,9 +954,9 @@ Nhà minhg cute quá đi
         <DiaryPage
           date="Lần cuối đi bên nhau"
           image="https://ik.imagekit.io/eexqxxtyr/GMYT%2031/939722039_1216461867717908_3740732220459229969_n.jpg"
-          content="“Gặp được nhau bước bên nhau dù có ngắn ngủi mà đậm sâu
+          content="Gặp được nhau bước bên nhau dù có ngắn ngủi mà đậm sâu
 Xuân thời có nhau mới rạng ngời nụ cười khắc trên bờ môi
-Dù mai sau có thương đau ta vẫn sẽ chúc cầu cho nhau"
+Dù mai sau có thương đau ta vẫn sẽ chúc cầu cho nhau "
         />
 
         <DiaryPage
